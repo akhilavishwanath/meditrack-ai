@@ -1,4 +1,6 @@
 stages:
+  - lint
+  - type_check
   - test
 
 image: python:3.11
@@ -6,7 +8,17 @@ image: python:3.11
 before_script:
   - pip install -r requirements.txt
 
+lint:
+  stage: lint
+  script:
+    - ruff check .
+
+type_check:
+  stage: type_check
+  script:
+    - mypy .
+
 test:
   stage: test
   script:
-    - pytest
+    - pytest --cov=. --cov-report=term

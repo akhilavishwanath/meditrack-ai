@@ -1,4 +1,5 @@
 stages:
+  - format
   - lint
   - type_check
   - test
@@ -12,6 +13,12 @@ cache:
 before_script:
   - pip install -r requirements.txt
 
+format:
+  stage: format
+  script:
+    - pip install ruff
+    - ruff format --check .
+
 lint:
   stage: lint
   script:
@@ -24,8 +31,21 @@ type_check:
     - pip install mypy
     - mypy . --ignore-missing-imports
 
+security:
+  stage: test
+  script:
+    - pip install bandit pip-audit
+    - bandit -r .
+    - pip-audit
+
 test:
   stage: test
   script:
+    - pip install pytest
+    - pytest -q
+
+coverage:
+  stage: test
+  script:
     - pip install pytest pytest-cov
-    - pytest -q --cov=. --cov-report=term || true
+    - pytest --cov=. --cov-report=xml

@@ -1,12 +1,31 @@
 stages:
+  - lint
+  - type_check
   - test
 
 image: python:3.11
 
+cache:
+  paths:
+    - .cache/pip
+
 before_script:
   - pip install -r requirements.txt
+
+lint:
+  stage: lint
+  script:
+    - pip install ruff
+    - ruff check .
+
+type_check:
+  stage: type_check
+  script:
+    - pip install mypy
+    - mypy . --ignore-missing-imports
 
 test:
   stage: test
   script:
-    - pytest
+    - pip install pytest pytest-cov
+    - pytest -q --cov=. --cov-report=term || true

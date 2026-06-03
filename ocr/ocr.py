@@ -2,7 +2,7 @@ import platform
 import pytesseract
 import pdfplumber
 import tempfile
-from PIL import Image
+
 
 
 # -----------------------------

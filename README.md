@@ -1,5 +1,6 @@
-##URL - 
-https://ide-jumping-patients-disabled.trycloudflare.com
+## Live Demo 
+https://huggingface.co/spaces/eedulakantijashwitha/meditrackAI
+
 # MissingMedicines AI 🏥💊
 
 An AI-powered medicine availability tracker that helps citizens discover medicine availability at government hospitals in real-time.
@@ -87,21 +88,21 @@ Generate shortage alerts
 Recommend alternatives
 
 ## License
+This project is licensed under the GNU Affero General Public License v3.0 (AGPLv3).
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+See the LICENSE file for details.
 
 ## Team
 
 Project Name: MEDI TRACK AI
 Focus Area: Telangana-Level / India-Level
-Team Members: Manohar, jashwitha , adwitha , yogesh , akhila
+Team Members:
+ Manohar:worked on search.py used to search hospitals
+ jashwitha: worked on database.py,seed_data.py created and connecting the databases
+ adwitha :testing test.py
+ yogesh :worked on frontend app.py
+ akhila:ai integration,ocr analysis
 
-## Contact & Support
-
-For questions or support, please:
-
-Open an issue on GitHub
-Contact: [your email]
 
 ## Acknowledgments
 

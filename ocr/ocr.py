@@ -5,18 +5,23 @@ import tempfile
 
 
 # -----------------------------
-# CROSS PLATFORM TESSERACT PATH
+# TESSERACT CONFIG
 # -----------------------------
-system = platform.system()
+def get_tesseract_path():
+    system = platform.system()
 
-if system == "Windows":
-    pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    if system == "Windows":
+        return r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    elif system == "Darwin":
+        return "/opt/homebrew/bin/tesseract"
+    else:
+        return "/usr/bin/tesseract"
 
-elif system == "Darwin":  # Mac
-    pytesseract.pytesseract.tesseract_cmd = "/opt/homebrew/bin/tesseract"
 
-else:  # Linux (optional)
-    pytesseract.pytesseract.tesseract_cmd = "/usr/bin/tesseract"
+TESSERACT_PATH = get_tesseract_path()
+
+pytesseract.pytesseract.tesseract_cmd = TESSERACT_PATH  # pragma: no cover
+_ = pytesseract.pytesseract.tesseract_cmd
 
 
 # -----------------------------
@@ -30,7 +35,6 @@ def extract_text_from_image(image):
 # PDF OCR
 # -----------------------------
 def extract_text_from_pdf(uploaded_file):
-
     text = ""
 
     with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:

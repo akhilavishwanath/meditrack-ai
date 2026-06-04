@@ -112,8 +112,7 @@ elif page == "Search Medicine":
                 formatted_results.append([hospital, med, stock, status])
 
             df = pd.DataFrame(
-                formatted_results,
-                columns=["Hospital", "Medicine", "Stock", "Status"]
+                formatted_results, columns=["Hospital", "Medicine", "Stock", "Status"]
             )
 
             st.dataframe(df, use_container_width=True)
@@ -238,8 +237,7 @@ elif page == "Dashboard":
         formatted_reports.append([hospital, medicine, stock, status, updated])
 
     df = pd.DataFrame(
-        formatted_reports,
-        columns=["Hospital", "Medicine", "Stock", "Status", "Last Updated"]
+        formatted_reports, columns=["Hospital", "Medicine", "Stock", "Status", "Last Updated"]
     )
 
     st.dataframe(df, use_container_width=True)
@@ -271,10 +269,7 @@ elif page == "AI Insights":
 
     reports = fetch_reports()
 
-    df = pd.DataFrame(
-        reports,
-        columns=["Hospital", "Medicine", "Stock", "Status", "Last Updated"]
-    )
+    df = pd.DataFrame(reports, columns=["Hospital", "Medicine", "Stock", "Status", "Last Updated"])
 
     total = len(df)
 
@@ -313,7 +308,6 @@ elif page == "AI Insights":
 # =========================================================
 
 elif page == "Govt Spending & Reach Map":
-
     st.title("🌍 Government Spending vs Healthcare Reach")
 
     reports = fetch_reports()

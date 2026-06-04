@@ -15,5 +15,5 @@ def detect_wastage(reports):
     return {
         "overstock_hospitals": overstock,
         "critical_empty": unused_stock,
-        "wastage_risk_score": round((overstock / total) * 100, 2) if total else 0
+        "wastage_risk_score": round((overstock / total) * 100, 2) if total else 0,
     }

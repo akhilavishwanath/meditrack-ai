@@ -13,7 +13,6 @@ def extract_medicines(text):
 
     # First: Match medicines from database
     for medicine in medicines:
-
         if medicine.upper() in text_upper:
             detected.append(medicine)
 

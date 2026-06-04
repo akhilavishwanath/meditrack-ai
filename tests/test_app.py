@@ -1,4 +1,5 @@
 def test_sample():
-    expected = True
-    actual = True
-    assert expected == actual
+    expected = 1
+    actual = 1
+    if expected != actual:
+        raise AssertionError()

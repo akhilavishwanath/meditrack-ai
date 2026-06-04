@@ -337,8 +337,8 @@ elif page == "AI Insights":
 # =========================================================
 # GOVT MAP
 # =========================================================
-
 elif page == "Govt Spending & Reach Map":
+
     st.title("🌍 Government Spending vs Healthcare Reach")
 
     reports = fetch_reports()
@@ -355,45 +355,45 @@ elif page == "Govt Spending & Reach Map":
 
     st.subheader("🗺️ Hospital Medicine Status Map")
 
-   try:
-    hospitals = fetch_hospitals()
+    try:
+        hospitals = fetch_hospitals()
 
-    m = folium.Map(location=[17.3850, 78.4867], zoom_start=7)
+        m = folium.Map(location=[17.3850, 78.4867], zoom_start=7)
 
-    for r in reports:
-        hospital, medicine, stock, status, time = r
+        for r in reports:
+            hospital, medicine, stock, status, time = r
 
-        hosp = next((h for h in hospitals if h[1] == hospital), None)
+            hosp = next((h for h in hospitals if h[1] == hospital), None)
 
-        if hosp:
-            try:
-                lat = float(hosp[3])
-                lon = float(hosp[4])
+            if hosp:
+                try:
+                    lat = float(hosp[3])
+                    lon = float(hosp[4])
 
-                status_display = (
-                    "🟢 Available"
-                    if status == "Available"
-                    else "🟡 Low Stock"
-                    if status == "Low Stock"
-                    else "🔴 Out of Stock"
-                )
-
-                folium.Marker(
-                    location=[lat, lon],
-                    popup=f"{hospital} | {medicine} | {status_display}",
-                    icon=folium.Icon(
-                        color="green"
+                    status_display = (
+                        "🟢 Available"
                         if status == "Available"
-                        else "orange"
+                        else "🟡 Low Stock"
                         if status == "Low Stock"
-                        else "red"
-                    ),
-                ).add_to(m)
+                        else "🔴 Out of Stock"
+                    )
 
-            except Exception:
-                continue
+                    folium.Marker(
+                        location=[lat, lon],
+                        popup=f"{hospital} | {medicine} | {status_display}",
+                        icon=folium.Icon(
+                            color="green"
+                            if status == "Available"
+                            else "orange"
+                            if status == "Low Stock"
+                            else "red"
+                        ),
+                    ).add_to(m)
 
-    st_folium(m, width=700, height=500)
+                except Exception:
+                    continue
 
-except Exception as e:
-    st.error(f"Map Error: {e}")
+        st_folium(m, width=700, height=500)
+
+    except Exception as e:
+        st.error(f"Map Error: {e}")

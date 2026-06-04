@@ -337,8 +337,8 @@ elif page == "AI Insights":
 # =========================================================
 # GOVT MAP
 # =========================================================
-
 elif page == "Govt Spending & Reach Map":
+
     st.title("🌍 Government Spending vs Healthcare Reach")
 
     reports = fetch_reports()
@@ -370,7 +370,6 @@ elif page == "Govt Spending & Reach Map":
                     lat = float(hosp[3])
                     lon = float(hosp[4])
 
-                    # ✅ FIX ONLY: STATUS SYMBOLS
                     status_display = (
                         "🟢 Available"
                         if status == "Available"
@@ -391,7 +390,8 @@ elif page == "Govt Spending & Reach Map":
                         ),
                     ).add_to(m)
 
-                except Exception:
+                except Exception as e:
+                    st.warning(f"Skipped error: {e}")
                     continue
 
         st_folium(m, width=700, height=500)

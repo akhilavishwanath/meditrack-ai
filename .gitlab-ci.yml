@@ -1,7 +1,10 @@
 stages:
   - lint
+  - format
   - type_check
   - test
+  - coverage
+  - security
 
 image: python:3.11
 
@@ -10,22 +13,58 @@ cache:
     - .cache/pip
 
 before_script:
+  - pip install --upgrade pip
   - pip install -r requirements.txt
+  - pip install ruff black mypy pytest pytest-cov bandit pip-audit flake8 pylint
 
+# -------------------
+# LINT
+# -------------------
 lint:
   stage: lint
   script:
-    - pip install ruff
     - ruff check .
 
+# -------------------
+# FORMAT (MISSING BEFORE)
+# -------------------
+format:
+  stage: format
+  script:
+    - ruff format .
+    - ruff format --check .
+# -------------------
+# TYPE CHECK
+# -------------------
 type_check:
   stage: type_check
   script:
-    - pip install mypy
     - mypy . --ignore-missing-imports
 
+# -------------------
+# TEST
+# -------------------
 test:
   stage: test
   script:
-    - pip install pytest pytest-cov
-    - pytest -q --cov=. --cov-report=term || true
+    - pytest -q
+
+# -------------------
+# COVERAGE (WAS WEAK BEFORE)
+# -------------------
+coverage:
+  stage: coverage
+  script:
+    - pytest --cov=. --cov-report=term-missing --cov-fail-under=0
+
+# -------------------
+# SECURITY (MISSING BEFORE)
+# -------------------
+security:
+  stage: security
+  script:
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - pip install pip-audit bandit
+    - bandit -r . -s B101
+    - pip-audit

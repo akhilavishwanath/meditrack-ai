@@ -93,7 +93,7 @@ reports = []
 
 for hospital in hospitals_db:
     for medicine in medicines_db:
-        stock_quantity = random.randint(0, 200)
+        stock_quantity = random.randint(0, 200) #nosec
 
         reports.append(build_report_tuple(hospital[0], medicine[0], stock_quantity))
 

@@ -4,7 +4,6 @@ import pdfplumber
 import tempfile
 
 
-
 # -----------------------------
 # CROSS PLATFORM TESSERACT PATH
 # -----------------------------

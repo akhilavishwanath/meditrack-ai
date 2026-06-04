@@ -11,31 +11,20 @@ from data.database import (
     fetch_reports,
     fetch_schemes,
     search_medicine,
-    insert_report_single
+    insert_report_single,
 )
 
 from ai.reach_analysis import calculate_reach_score
 
-from ocr.ocr import (
-    extract_text_from_image,
-    extract_text_from_pdf
-)
+from ocr.ocr import extract_text_from_image, extract_text_from_pdf
 
-from ocr.medicine_extractor import (
-    extract_medicines
-)
+from ocr.medicine_extractor import extract_medicines
 
-from ai.groq_analysis import (
-    analyze_shortages
-)
+from ai.groq_analysis import analyze_shortages
 
 # ---------------- PAGE CONFIG ---------------- #
 
-st.set_page_config(
-    page_title="MissingMedicines AI",
-    page_icon="🏥",
-    layout="wide"
-)
+st.set_page_config(page_title="MissingMedicines AI", page_icon="🏥", layout="wide")
 
 # ---------------- SIDEBAR ---------------- #
 
@@ -50,8 +39,8 @@ page = st.sidebar.radio(
         "Report Shortage",
         "Dashboard",
         "AI Insights",
-        "Govt Spending & Reach Map"
-    ]
+        "Govt Spending & Reach Map",
+    ],
 )
 
 # =========================================================
@@ -59,7 +48,6 @@ page = st.sidebar.radio(
 # =========================================================
 
 if page == "Home":
-
     st.title("🏥 MissingMedicines AI")
     st.subheader("Government Hospital Medicine Availability Dashboard")
 
@@ -100,21 +88,17 @@ if page == "Home":
 # =========================================================
 
 elif page == "Search Medicine":
-
     st.title("🔍 Search Medicine")
 
     medicine = st.text_input("Enter Medicine Name")
 
     if st.button("Search"):
-
         results = search_medicine(medicine)
 
         if results:
-
             formatted_results = []
 
             for r in results:
-
                 hospital, med, stock, status = r
 
                 # ✅ FIX ONLY
@@ -125,16 +109,10 @@ elif page == "Search Medicine":
                 else:
                     status = "🔴 Out of Stock"
 
-                formatted_results.append([
-                    hospital,
-                    med,
-                    stock,
-                    status
-                ])
+                formatted_results.append([hospital, med, stock, status])
 
             df = pd.DataFrame(
-                formatted_results,
-                columns=["Hospital", "Medicine", "Stock", "Status"]
+                formatted_results, columns=["Hospital", "Medicine", "Stock", "Status"]
             )
 
             st.dataframe(df, use_container_width=True)
@@ -148,13 +126,11 @@ elif page == "Search Medicine":
 # =========================================================
 
 elif page == "Upload Prescription":
-
     st.title("📷 Upload Prescription")
 
     file = st.file_uploader("Upload file", type=["pdf", "png", "jpg", "jpeg"])
 
     if file:
-
         st.success("Uploaded successfully")
 
         try:
@@ -174,19 +150,15 @@ elif page == "Upload Prescription":
 
                 # ✅ FIX: BUTTON ADDED HERE
                 if st.button("Find Hospitals"):
-
                     for medicine in medicines:
-
                         results = search_medicine(medicine)
 
                         if results:
-
                             st.write(f"### {medicine}")
 
                             formatted_results = []
 
                             for r in results:
-
                                 hospital, med, stock, status = r
 
                                 if status == "Available":
@@ -196,16 +168,11 @@ elif page == "Upload Prescription":
                                 else:
                                     status = "🔴 Out of Stock"
 
-                                formatted_results.append([
-                                    hospital,
-                                    med,
-                                    stock,
-                                    status
-                                ])
+                                formatted_results.append([hospital, med, stock, status])
 
                             df = pd.DataFrame(
                                 formatted_results,
-                                columns=["Hospital", "Medicine", "Stock", "Status"]
+                                columns=["Hospital", "Medicine", "Stock", "Status"],
                             )
 
                             st.dataframe(df, use_container_width=True)
@@ -224,7 +191,6 @@ elif page == "Upload Prescription":
 # =========================================================
 
 elif page == "Report Shortage":
-
     st.title("📝 Report Medicine Shortage")
 
     hospitals = fetch_hospitals()
@@ -239,7 +205,6 @@ elif page == "Report Shortage":
     quantity = st.number_input("Stock Quantity", min_value=0)
 
     if st.button("Submit Report"):
-
         hospital_id = next(h[0] for h in hospitals if h[1] == selected_hospital)
         medicine_id = next(m[0] for m in medicines if m[1] == selected_medicine)
 
@@ -252,7 +217,6 @@ elif page == "Report Shortage":
 # DASHBOARD
 # =========================================================
 elif page == "Dashboard":
-
     st.title("📊 Dashboard")
 
     reports = fetch_reports()
@@ -260,7 +224,6 @@ elif page == "Dashboard":
     formatted_reports = []
 
     for r in reports:
-
         hospital, medicine, stock, status, updated = r
 
         if status == "Available":
@@ -272,23 +235,10 @@ elif page == "Dashboard":
         else:
             status = "🔴 Out of Stock"
 
-        formatted_reports.append([
-            hospital,
-            medicine,
-            stock,
-            status,
-            updated
-        ])
+        formatted_reports.append([hospital, medicine, stock, status, updated])
 
     df = pd.DataFrame(
-        formatted_reports,
-        columns=[
-            "Hospital",
-            "Medicine",
-            "Stock",
-            "Status",
-            "Last Updated"
-        ]
+        formatted_reports, columns=["Hospital", "Medicine", "Stock", "Status", "Last Updated"]
     )
 
     st.dataframe(df, use_container_width=True)
@@ -309,11 +259,7 @@ elif page == "Dashboard":
 
     st.subheader("📈 Medicine Availability")
 
-    medicine_counts = (
-        df.groupby("Medicine")["Stock"]
-        .sum()
-        .reset_index()
-    )
+    medicine_counts = df.groupby("Medicine")["Stock"].sum().reset_index()
 
     st.bar_chart(medicine_counts.set_index("Medicine"))
 
@@ -332,27 +278,16 @@ elif page == "Dashboard":
     col3.error(f"🔴 Out of Stock : {out_count}")
 
 
-
 # =========================================================
 # AI INSIGHTS
 # =========================================================
 
 elif page == "AI Insights":
-
     st.title("🤖 AI Insights")
 
     reports = fetch_reports()
 
-    df = pd.DataFrame(
-        reports,
-        columns=[
-            "Hospital",
-            "Medicine",
-            "Stock",
-            "Status",
-            "Last Updated"
-        ]
-    )
+    df = pd.DataFrame(reports, columns=["Hospital", "Medicine", "Stock", "Status", "Last Updated"])
 
     total = len(df)
 
@@ -373,10 +308,9 @@ elif page == "AI Insights":
 
     st.subheader("📊 Status Distribution")
 
-    status_chart = pd.DataFrame({
-        "Status": ["Available", "Low Stock", "Out of Stock"],
-        "Count": [available, low, out]
-    })
+    status_chart = pd.DataFrame(
+        {"Status": ["Available", "Low Stock", "Out of Stock"], "Count": [available, low, out]}
+    )
 
     st.bar_chart(status_chart.set_index("Status"))
 
@@ -384,18 +318,13 @@ elif page == "AI Insights":
 
     st.subheader("💊 Medicine-wise Stock")
 
-    medicine_chart = (
-        df.groupby("Medicine")["Stock"]
-        .sum()
-        .reset_index()
-    )
+    medicine_chart = df.groupby("Medicine")["Stock"].sum().reset_index()
 
     st.bar_chart(medicine_chart.set_index("Medicine"))
 
     st.markdown("---")
 
     if st.button("Generate AI Analysis"):
-
         try:
             analysis = analyze_shortages(str(reports[:10]))
 
@@ -410,7 +339,6 @@ elif page == "AI Insights":
 # =========================================================
 
 elif page == "Govt Spending & Reach Map":
-
     st.title("🌍 Government Spending vs Healthcare Reach")
 
     reports = fetch_reports()
@@ -438,15 +366,16 @@ elif page == "Govt Spending & Reach Map":
             hosp = next((h for h in hospitals if h[1] == hospital), None)
 
             if hosp:
-
                 try:
                     lat = float(hosp[3])
                     lon = float(hosp[4])
 
                     # ✅ FIX ONLY: STATUS SYMBOLS
                     status_display = (
-                        "🟢 Available" if status == "Available"
-                        else "🟡 Low Stock" if status == "Low Stock"
+                        "🟢 Available"
+                        if status == "Available"
+                        else "🟡 Low Stock"
+                        if status == "Low Stock"
                         else "🔴 Out of Stock"
                     )
 
@@ -454,10 +383,12 @@ elif page == "Govt Spending & Reach Map":
                         location=[lat, lon],
                         popup=f"{hospital} | {medicine} | {status_display}",
                         icon=folium.Icon(
-                            color="green" if status == "Available"
-                            else "orange" if status == "Low Stock"
+                            color="green"
+                            if status == "Available"
+                            else "orange"
+                            if status == "Low Stock"
                             else "red"
-                        )
+                        ),
                     ).add_to(m)
 
                 except Exception:

@@ -74,10 +74,13 @@ def insert_hospital(name, district, latitude, longitude):
     conn = connect_db()
     cursor = conn.cursor()
 
-    cursor.execute("""
+    cursor.execute(
+        """
     INSERT INTO Hospitals(name, district, latitude, longitude)
     VALUES (?, ?, ?, ?)
-    """, (name, district, latitude, longitude))
+    """,
+        (name, district, latitude, longitude),
+    )
 
     conn.commit()
     conn.close()
@@ -90,10 +93,13 @@ def insert_medicine(medicine_name, category):
     conn = connect_db()
     cursor = conn.cursor()
 
-    cursor.execute("""
+    cursor.execute(
+        """
     INSERT INTO Medicines(medicine_name, category)
     VALUES (?, ?)
-    """, (medicine_name, category))
+    """,
+        (medicine_name, category),
+    )
 
     conn.commit()
     conn.close()
@@ -121,7 +127,8 @@ def insert_report_single(hospital_id, medicine_id, stock_quantity):
     status = get_status(stock_quantity)
     last_updated = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    cursor.execute("""
+    cursor.execute(
+        """
     INSERT INTO MedicineReports(
         hospital_id,
         medicine_id,
@@ -130,7 +137,9 @@ def insert_report_single(hospital_id, medicine_id, stock_quantity):
         last_updated
     )
     VALUES (?, ?, ?, ?, ?)
-    """, (hospital_id, medicine_id, stock_quantity, status, last_updated))
+    """,
+        (hospital_id, medicine_id, stock_quantity, status, last_updated),
+    )
 
     conn.commit()
     conn.close()
@@ -143,7 +152,8 @@ def insert_reports_bulk(reports):
     conn = connect_db()
     cursor = conn.cursor()
 
-    cursor.executemany("""
+    cursor.executemany(
+        """
     INSERT INTO MedicineReports(
         hospital_id,
         medicine_id,
@@ -152,7 +162,9 @@ def insert_reports_bulk(reports):
         last_updated
     )
     VALUES (?, ?, ?, ?, ?)
-    """, reports)
+    """,
+        reports,
+    )
 
     conn.commit()
     conn.close()
@@ -227,7 +239,8 @@ def search_medicine(name):
     conn = connect_db()
     cursor = conn.cursor()
 
-    cursor.execute("""
+    cursor.execute(
+        """
     SELECT
         Hospitals.name,
         Medicines.medicine_name,
@@ -237,7 +250,9 @@ def search_medicine(name):
     JOIN Hospitals ON Hospitals.id = MedicineReports.hospital_id
     JOIN Medicines ON Medicines.id = MedicineReports.medicine_id
     WHERE Medicines.medicine_name LIKE ?
-    """, ('%' + name + '%',))
+    """,
+        ("%" + name + "%",),
+    )
 
     data = cursor.fetchall()
     conn.close()
@@ -251,7 +266,8 @@ def insert_scheme(scheme_name, budget_allocated, state_share, central_share, yea
     conn = connect_db()
     cursor = conn.cursor()
 
-    cursor.execute("""
+    cursor.execute(
+        """
     INSERT INTO GovernmentSchemes(
         scheme_name,
         budget_allocated,
@@ -260,7 +276,9 @@ def insert_scheme(scheme_name, budget_allocated, state_share, central_share, yea
         year
     )
     VALUES (?, ?, ?, ?, ?)
-    """, (scheme_name, budget_allocated, state_share, central_share, year))
+    """,
+        (scheme_name, budget_allocated, state_share, central_share, year),
+    )
 
     conn.commit()
     conn.close()

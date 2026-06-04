@@ -9,10 +9,6 @@ def calculate_efficiency(reports):
     out = len([r for r in reports if r[3] == "Out of Stock"])
 
     # Weighted scoring system
-    score = (
-        (available * 1.0) +
-        (low * 0.5) +
-        (out * 0.0)
-    ) / total * 100
+    score = ((available * 1.0) + (low * 0.5) + (out * 0.0)) / total * 100
 
     return round(score, 2)

@@ -391,8 +391,9 @@ elif page == "Govt Spending & Reach Map":
                         ),
                     ).add_to(m)
 
-                except Exception:
-                    continue
+                except Exception as e:
+    print(f"Skipping error: {e}")
+    continue
 
         st_folium(m, width=700, height=500)
 

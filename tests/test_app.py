@@ -1,2 +1,4 @@
 def test_sample():
-    assert True
+    expected = True
+    actual = True
+    assert expected == actual

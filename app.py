@@ -1,6 +1,8 @@
 import streamlit as st
 import pandas as pd
 from PIL import Image
+from ai.efficiency import calculate_efficiency
+from ai.wastage_detection import detect_wastage
 
 import folium
 from streamlit_folium import st_folium
@@ -65,9 +67,8 @@ if page == "Home":
     st.subheader("Recent Alerts")
 
     for r in reports[-5:]:
-        hospital, medicine, qty, status, time = r
+        hospital, medicine, stock, status, updated = r
 
-        # ✅ FIX ONLY: STATUS SYMBOLS
         if status == "Available":
             display_status = "🟢 Available"
         elif status == "Low Stock":
@@ -101,7 +102,6 @@ elif page == "Search Medicine":
             for r in results:
                 hospital, med, stock, status = r
 
-                # ✅ FIX ONLY
                 if status == "Available":
                     status = "🟢 Available"
                 elif status == "Low Stock":
@@ -112,7 +112,8 @@ elif page == "Search Medicine":
                 formatted_results.append([hospital, med, stock, status])
 
             df = pd.DataFrame(
-                formatted_results, columns=["Hospital", "Medicine", "Stock", "Status"]
+                formatted_results,
+                columns=["Hospital", "Medicine", "Stock", "Status"]
             )
 
             st.dataframe(df, use_container_width=True)
@@ -148,7 +149,6 @@ elif page == "Upload Prescription":
                 for medicine in medicines:
                     st.success(f"💊 {medicine}")
 
-                # ✅ FIX: BUTTON ADDED HERE
                 if st.button("Find Hospitals"):
                     for medicine in medicines:
                         results = search_medicine(medicine)
@@ -186,6 +186,7 @@ elif page == "Upload Prescription":
         except Exception as e:
             st.error(f"OCR Error: {e}")
 
+
 # =========================================================
 # REPORT SHORTAGE
 # =========================================================
@@ -216,6 +217,7 @@ elif page == "Report Shortage":
 # =========================================================
 # DASHBOARD
 # =========================================================
+
 elif page == "Dashboard":
     st.title("📊 Dashboard")
 
@@ -228,42 +230,24 @@ elif page == "Dashboard":
 
         if status == "Available":
             status = "🟢 Available"
-
         elif status == "Low Stock":
             status = "🟡 Low Stock"
-
         else:
             status = "🔴 Out of Stock"
 
         formatted_reports.append([hospital, medicine, stock, status, updated])
 
     df = pd.DataFrame(
-        formatted_reports, columns=["Hospital", "Medicine", "Stock", "Status", "Last Updated"]
+        formatted_reports,
+        columns=["Hospital", "Medicine", "Stock", "Status", "Last Updated"]
     )
 
     st.dataframe(df, use_container_width=True)
 
-    total_stock = df["Stock"].sum()
-
-    budget = total_stock * 120
-    procured = total_stock * 100
-    distributed = total_stock * 90
-
-    col1, col2, col3 = st.columns(3)
-
-    col1.metric("💰 Budget", f"₹{budget:,.0f}")
-    col2.metric("📦 Procured", f"₹{procured:,.0f}")
-    col3.metric("🚚 Distributed", f"₹{distributed:,.0f}")
-
-    st.markdown("---")
-
     st.subheader("📈 Medicine Availability")
 
     medicine_counts = df.groupby("Medicine")["Stock"].sum().reset_index()
-
     st.bar_chart(medicine_counts.set_index("Medicine"))
-
-    st.markdown("---")
 
     st.subheader("🚨 Stock Status")
 
@@ -287,7 +271,10 @@ elif page == "AI Insights":
 
     reports = fetch_reports()
 
-    df = pd.DataFrame(reports, columns=["Hospital", "Medicine", "Stock", "Status", "Last Updated"])
+    df = pd.DataFrame(
+        reports,
+        columns=["Hospital", "Medicine", "Stock", "Status", "Last Updated"]
+    )
 
     total = len(df)
 
@@ -295,7 +282,8 @@ elif page == "AI Insights":
     out = len(df[df["Status"] == "Out of Stock"])
     available = len(df[df["Status"] == "Available"])
 
-    efficiency = (available / total) * 100 if total > 0 else 0
+    efficiency = calculate_efficiency(reports)
+    waste = detect_wastage(reports)
 
     col1, col2, col3, col4 = st.columns(4)
 
@@ -306,37 +294,24 @@ elif page == "AI Insights":
 
     st.markdown("---")
 
-    st.subheader("📊 Status Distribution")
-
-    status_chart = pd.DataFrame(
-        {"Status": ["Available", "Low Stock", "Out of Stock"], "Count": [available, low, out]}
-    )
-
-    st.bar_chart(status_chart.set_index("Status"))
-
-    st.markdown("---")
-
-    st.subheader("💊 Medicine-wise Stock")
-
-    medicine_chart = df.groupby("Medicine")["Stock"].sum().reset_index()
-
-    st.bar_chart(medicine_chart.set_index("Medicine"))
+    st.subheader("⚠️ Wastage Analysis")
+    st.write(waste)
 
     st.markdown("---")
 
     if st.button("Generate AI Analysis"):
         try:
             analysis = analyze_shortages(str(reports[:10]))
-
             st.subheader("🧠 AI Analysis Report")
             st.write(analysis)
-
         except Exception as e:
             st.error(f"AI Error: {e}")
+
 
 # =========================================================
 # GOVT MAP
 # =========================================================
+
 elif page == "Govt Spending & Reach Map":
 
     st.title("🌍 Government Spending vs Healthcare Reach")
@@ -361,7 +336,7 @@ elif page == "Govt Spending & Reach Map":
         m = folium.Map(location=[17.3850, 78.4867], zoom_start=7)
 
         for r in reports:
-            hospital, medicine, stock, status, time = r
+            hospital, medicine, stock, status, updated = r
 
             hosp = next((h for h in hospitals if h[1] == hospital), None)
 

@@ -63,5 +63,8 @@ coverage:
 security:
   stage: security
   script:
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - pip install pip-audit bandit
     - bandit -r . -s B101
     - pip-audit

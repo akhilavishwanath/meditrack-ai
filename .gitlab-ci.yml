@@ -5,6 +5,7 @@ stages:
   - test
   - coverage
   - security
+  - quality
 
 image: python:3.11
 
@@ -15,35 +16,65 @@ cache:
 before_script:
   - pip install --upgrade pip
   - pip install -r requirements.txt
-  - pip install ruff mypy pytest pytest-cov bandit pip-audit flake8 pylint
+  - pip install ruff mypy pytest pytest-cov bandit pip-audit flake8 pylint vulture semgrep pyupgrade
 
+# -------------------
+# FORMAT
+# -------------------
 format:
   stage: format
   script:
     - ruff format --check .
 
+# -------------------
+# LINT
+# -------------------
 lint:
   stage: lint
   script:
     - ruff check .
+    - flake8 .
+    - pylint **/*.py || true
 
+# -------------------
+# TYPE CHECK
+# -------------------
 type_check:
   stage: type_check
   script:
     - mypy . --ignore-missing-imports
 
+# -------------------
+# TEST
+# -------------------
 test:
   stage: test
   script:
     - pytest -q
 
+# -------------------
+# COVERAGE
+# -------------------
 coverage:
   stage: coverage
   script:
-    - pytest --cov=. --cov-report=term-missing --cov-fail-under=0
+    - pytest --cov=. --cov-report=term-missing --cov-fail-under=80
 
+# -------------------
+# SECURITY
+# -------------------
 security:
   stage: security
   script:
     - bandit -r . -s B101
     - pip-audit
+
+# -------------------
+# QUALITY (MISSING TOOLS FIX)
+# -------------------
+quality:
+  stage: quality
+  script:
+    - vulture . --min-confidence 80 || true
+    - semgrep --config auto . || true
+    - pyupgrade --py311-plus **/*.py || true

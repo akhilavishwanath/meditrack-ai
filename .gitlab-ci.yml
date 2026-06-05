@@ -1,12 +1,16 @@
 stages:
   - format
   - lint
+  - quality
   - type_check
   - test
   - coverage
   - security
 
 image: python:3.11
+
+variables:
+  SEMGREP_SEND_METRICS: "off"
 
 cache:
   paths:
@@ -15,17 +19,24 @@ cache:
 before_script:
   - pip install --upgrade pip
   - pip install -r requirements.txt
-  - pip install ruff mypy pytest pytest-cov bandit pip-audit flake8 pylint
+  - pip install ruff mypy pytest pytest-cov bandit pip-audit flake8 pylint vulture semgrep pyupgrade
 
 format:
   stage: format
   script:
     - ruff format --check .
+    - pyupgrade --py311-plus app.py api.py ai_demo.py ocr_demo.py search.py test.py ai/*.py data/*.py ocr/*.py tests/*.py
 
 lint:
   stage: lint
   script:
     - ruff check .
+
+quality:
+  stage: quality
+  script:
+    - vulture .
+    - semgrep scan --config .semgrep.yml --error .
 
 type_check:
   stage: type_check

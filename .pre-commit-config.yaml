@@ -9,6 +9,29 @@ repos:
     hooks:
       - id: ruff
 
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.10.0
+    hooks:
+      - id: mypy
+        args: ["--ignore-missing-imports"]
+
+  - repo: https://github.com/asottile/pyupgrade
+    rev: v3.20.0
+    hooks:
+      - id: pyupgrade
+        args: ["--py311-plus"]
+
+  - repo: https://github.com/jendrikseipp/vulture
+    rev: v2.14
+    hooks:
+      - id: vulture
+
+  - repo: https://github.com/semgrep/pre-commit
+    rev: v1.101.0
+    hooks:
+      - id: semgrep
+        args: ["--config", ".semgrep.yml", "--error", "--metrics", "off"]
+
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.4
     hooks:

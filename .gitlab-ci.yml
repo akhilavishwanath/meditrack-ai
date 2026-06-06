@@ -52,7 +52,6 @@ test:
   script:
     - export PYTHONPATH=$CI_PROJECT_DIR
     - pytest -q
-
 # -------------------
 # COVERAGE
 # -------------------

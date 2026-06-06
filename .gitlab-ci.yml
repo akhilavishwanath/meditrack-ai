@@ -32,7 +32,7 @@ format:
 lint:
   stage: lint
   script:
-    - ruff check .
+    - ruff check . --config pyproject.toml
     - flake8 .
     - pylint $(find . -name "*.py") || true
 
@@ -52,6 +52,7 @@ test:
   script:
     - export PYTHONPATH=$CI_PROJECT_DIR
     - pytest -q
+
 # -------------------
 # COVERAGE
 # -------------------
@@ -70,11 +71,11 @@ security:
     - pip-audit
 
 # -------------------
-# QUALITY (MISSING TOOLS FIX)
+# QUALITY
 # -------------------
 quality:
   stage: quality
   script:
     - vulture . --min-confidence 80 || true
     - semgrep --config auto . || true
-    - pyupgrade --py311-plus **/*.py || true
+    - pyupgrade --py311-plus $(find . -name "*.py") || true

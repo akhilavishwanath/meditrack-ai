@@ -34,7 +34,7 @@ lint:
   script:
     - ruff check .
     - flake8 .
-    - pylint **/*.py || true
+    - pylint $(find . -name "*.py") || true
 
 # -------------------
 # TYPE CHECK
@@ -50,8 +50,8 @@ type_check:
 test:
   stage: test
   script:
+    - export PYTHONPATH=$CI_PROJECT_DIR
     - pytest -q
-
 # -------------------
 # COVERAGE
 # -------------------

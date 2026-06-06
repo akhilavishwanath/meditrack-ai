@@ -1,5 +1,5 @@
-def test_sample():
-    expected = 1
-    actual = 1
-    if expected != actual:
-        raise AssertionError()
+from ai.efficiency import calculate_efficiency
+
+def test_efficiency():
+    result = calculate_efficiency([1, 2, 3])
+    assert result >= 0

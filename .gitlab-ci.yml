@@ -50,7 +50,8 @@ type_check:
 test:
   stage: test
   script:
-    - export PYTHONPATH=$CI_PROJECT_DIR
+    - export PYTHONPATH="$CI_PROJECT_DIR"
+    - export PYTHONPATH="$PYTHONPATH:$CI_PROJECT_DIR/ai:$CI_PROJECT_DIR/data:$CI_PROJECT_DIR/ocr"
     - pytest -q
 # -------------------
 # COVERAGE

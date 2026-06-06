@@ -32,7 +32,7 @@ format:
 lint:
   stage: lint
   script:
-    - ruff check . --config pyproject.toml
+    - ruff check . --config pyproject.toml --line-length 100
     - flake8 .
     - pylint $(find . -name "*.py") || true
 

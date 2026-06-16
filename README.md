@@ -1,5 +1,5 @@
 ## Live Demo 
-https://huggingface.co/spaces/eedulakantijashwitha/meditrackAI
+https://meditrack-ai-ie69.onrender.com
 
 # MissingMedicines AI 🏥💊
 

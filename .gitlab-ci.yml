@@ -42,8 +42,7 @@ lint:
 test:
   stage: test
   script:
-    - cd $CI_PROJECT_DIR
-    - PYTHONPATH=$CI_PROJECT_DIR python -m pytest tests -q
+    - python -m pytest -q
 
 # -------------------
 # TEST

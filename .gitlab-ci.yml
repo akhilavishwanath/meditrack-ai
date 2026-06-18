@@ -51,7 +51,10 @@ test:
 test:
   stage: test
   script:
-    - export PYTHONPATH=$CI_PROJECT_DIR
+    - cd $CI_PROJECT_DIR
+    - ls
+    - export PYTHONPATH=$(pwd)
+    - python -c "import sys; print(sys.path)"
     - python -m pytest tests -q
 # -------------------
 # COVERAGE

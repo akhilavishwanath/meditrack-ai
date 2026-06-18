@@ -51,7 +51,7 @@ test:
   stage: test
   script:
     - cd $CI_PROJECT_DIR
-    - export PYTHONPATH=$PWD
+    - python -m pip install -e .
     - python -m pytest tests -q
 # -------------------
 # COVERAGE

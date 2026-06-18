@@ -50,8 +50,7 @@ type_check:
 test:
   stage: test
   script:
-    - cd $CI_PROJECT_DIR
-    - python -m pip install -e .
+    - export PYTHONPATH=$CI_PROJECT_DIR
     - python -m pytest tests -q
 # -------------------
 # COVERAGE

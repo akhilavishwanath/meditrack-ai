@@ -50,6 +50,9 @@ type_check:
 test:
   stage: test
   script:
+    - pwd
+    - ls
+    - export PYTHONPATH=$CI_PROJECT_DIR
     - python -m pytest -q
 # -------------------
 # COVERAGE

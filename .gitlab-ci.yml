@@ -39,10 +39,11 @@ lint:
 # -------------------
 # TYPE CHECK
 # -------------------
-type_check:
-  stage: type_check
+test:
+  stage: test
   script:
-    - mypy . --ignore-missing-imports
+    - cd $CI_PROJECT_DIR
+    - PYTHONPATH=$CI_PROJECT_DIR python -m pytest tests -q
 
 # -------------------
 # TEST

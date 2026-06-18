@@ -1,11 +1,4 @@
 from ai.efficiency import calculate_efficiency
-<<<<<<< HEAD
-
-
-def test_efficiency():
-    result = calculate_efficiency([1, 2, 3])
-    assert result >= 0
-=======
 from ai.wastage_detection import detect_wastage
 from data.database import get_status
 
@@ -42,4 +35,3 @@ def test_detect_wastage_counts_empty_and_overstocked_reports():
         "critical_empty": 1,
         "wastage_risk_score": 33.33,
     }
->>>>>>> origin/main

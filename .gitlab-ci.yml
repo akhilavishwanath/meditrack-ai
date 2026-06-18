@@ -51,11 +51,12 @@ test:
 test:
   stage: test
   script:
-    - cd $CI_PROJECT_DIR
-    - ls
-    - export PYTHONPATH=$(pwd)
-    - python -c "import sys; print(sys.path)"
-    - python -m pytest tests -q
+    - echo "Current directory:"
+    - pwd
+    - echo "Listing files:"
+    - ls -R
+    - python -c "import sys; print('sys.path:', sys.path)"
+    - PYTHONPATH=$CI_PROJECT_DIR python -m pytest tests -q
 # -------------------
 # COVERAGE
 # -------------------

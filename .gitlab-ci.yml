@@ -1,6 +1,7 @@
 stages:
   - format
   - lint
+  - quality
   - type_check
   - test
   - coverage
@@ -8,6 +9,9 @@ stages:
   - quality
 
 image: python:3.11
+
+variables:
+  SEMGREP_SEND_METRICS: "off"
 
 cache:
   paths:
@@ -25,6 +29,7 @@ format:
   stage: format
   script:
     - ruff format --check .
+    - pyupgrade --py311-plus app.py api.py ai_demo.py ocr_demo.py search.py test.py ai/*.py data/*.py ocr/*.py tests/*.py
 
 # -------------------
 # LINT

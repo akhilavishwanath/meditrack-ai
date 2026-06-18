@@ -8,6 +8,7 @@ import folium
 from streamlit_folium import st_folium
 
 from data.database import (
+    initialize_database,
     fetch_hospitals,
     fetch_medicines,
     fetch_reports,
@@ -27,6 +28,7 @@ from ai.groq_analysis import analyze_shortages
 # ---------------- PAGE CONFIG ---------------- #
 
 st.set_page_config(page_title="MissingMedicines AI", page_icon="🏥", layout="wide")
+initialize_database()
 
 # ---------------- SIDEBAR ---------------- #
 

@@ -1,0 +1,7 @@
+rules:
+  - id: python-avoid-eval
+    languages:
+      - python
+    message: Avoid eval() because it can execute untrusted input.
+    pattern: eval(...)
+    severity: ERROR

@@ -1,5 +1,6 @@
 import sqlite3
 from datetime import datetime
+from pathlib import Path
 
 DB_NAME = "data/hospital_data.db"
 
@@ -8,6 +9,7 @@ DB_NAME = "data/hospital_data.db"
 # CONNECTION
 # -----------------------------
 def connect_db():
+    Path(DB_NAME).parent.mkdir(parents=True, exist_ok=True)
     return sqlite3.connect(DB_NAME)
 
 
@@ -64,7 +66,49 @@ def create_database():
     conn.commit()
     conn.close()
 
-    print("Database created successfully")
+    return None
+
+
+def initialize_database():
+    create_database()
+
+    if fetch_hospitals():
+        return
+
+    hospitals = [
+        ("Osmania General Hospital", "Hyderabad", 17.3850, 78.4867),
+        ("Gandhi Hospital", "Hyderabad", 17.4126, 78.5089),
+        ("MGM Hospital", "Warangal", 17.9784, 79.5941),
+    ]
+    medicines = [
+        ("Paracetamol", "Fever"),
+        ("Insulin", "Diabetes"),
+        ("Amoxicillin", "Antibiotic"),
+        ("Cetirizine", "Allergy"),
+    ]
+    schemes = [
+        ("PM-JAY", 940600000000, 564360000000, 376240000000, 2025),
+        ("NHM", 372270000000, 223362000000, 148908000000, 2025),
+        ("Aarogyasri", 50000000000, 30000000000, 20000000000, 2025),
+    ]
+
+    for hospital in hospitals:
+        insert_hospital(*hospital)
+
+    for medicine in medicines:
+        insert_medicine(*medicine)
+
+    for scheme in schemes:
+        insert_scheme(*scheme)
+
+    seeded_reports = [
+        build_report_tuple(1, 1, 45),
+        build_report_tuple(1, 2, 0),
+        build_report_tuple(2, 1, 12),
+        build_report_tuple(2, 3, 70),
+        build_report_tuple(3, 4, 160),
+    ]
+    insert_reports_bulk(seeded_reports)
 
 
 # -----------------------------
